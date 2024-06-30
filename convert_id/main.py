@@ -2,28 +2,48 @@ import datetime
 import os
 import sys
 
-from PyQt5 import QtWidgets
+from PyQt5 import QtWidgets, QtGui
 from PyQt5.QtWidgets import QMainWindow
 
 try:
-    from id_to_macro.Ui_id_to_msg import Ui_MainWindow
+    from convert_id.Ui_id_to_macro import Ui_MainWindow
 except:
-    from Ui_id_to_msg import Ui_MainWindow
+    from Ui_id_to_macro import Ui_MainWindow
 
 
-class IdToMsgWindow(Ui_MainWindow, QMainWindow):
+class IdToMacroWindow(Ui_MainWindow, QMainWindow):
     def __init__(self):
         super().__init__()
         self.setupUi(self)
+        self.load_icon()
 
         self.define_statements = []
         # 获取当前目录
-        self.current_directory = os.getcwd()
-        self.load_all_header_file()
+        self.current_directory = os.path.abspath(os.path.dirname(sys.argv[0]))
 
+    def load_icon(self):
+        folder_name = 'convert_id'
+        current_directory = os.getcwd()  # 获取当前工作目录
+
+        icon = QtGui.QIcon()
+        # 检查当前文件夹是否存在指定名称的文件夹
+        if os.path.exists(os.path.join(current_directory, folder_name)) and os.path.isdir(
+                os.path.join(current_directory, folder_name)):
+            icon.addPixmap(QtGui.QPixmap(f"{folder_name}/convert.png"), QtGui.QIcon.Normal, QtGui.QIcon.Off)
+        else:
+            icon.addPixmap(QtGui.QPixmap("convert.png"), QtGui.QIcon.Normal, QtGui.QIcon.Off)
+
+        self.setWindowIcon(icon)
+
+    def show(self):
+        self.load_all_header_file()
         self.pushButton_clear.clicked.connect(self.clear_all_text)
         self.pushButton_begin.clicked.connect(self.transfer_text)
         self.pushButton_Load.clicked.connect(self.load_all_header_file)
+
+        self.clear_all_text()
+
+        super().show()
 
     def process_define_statements(self, file_path):
         """
@@ -101,6 +121,6 @@ class IdToMsgWindow(Ui_MainWindow, QMainWindow):
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
-    window = IdToMsgWindow()
+    window = IdToMacroWindow()
     window.show()
     sys.exit(app.exec_())

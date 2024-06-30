@@ -22,48 +22,76 @@
     <height>16777215</height>
    </size>
   </property>
+  <property name="font">
+   <font>
+    <family>黑体</family>
+   </font>
+  </property>
   <property name="windowTitle">
    <string>常用工具</string>
   </property>
-  <widget class="QWidget" name="layoutWidget">
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>tools.png</normaloff>tools.png</iconset>
+  </property>
+  <widget class="QSplitter" name="splitter">
    <property name="geometry">
     <rect>
-     <x>20</x>
-     <y>20</y>
-     <width>241</width>
-     <height>261</height>
+     <x>30</x>
+     <y>50</y>
+     <width>221</width>
+     <height>191</height>
     </rect>
    </property>
-   <layout class="QVBoxLayout" name="verticalLayout">
-    <item>
-     <widget class="QPushButton" name="pushButton_wav_to_array">
-      <property name="text">
-       <string>wav_to_array</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="pushButton_sine_wave_generate">
-      <property name="text">
-       <string>DAC正弦波数据生成</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="pushButton_usb_trace">
-      <property name="text">
-       <string>USB Trace Tool</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="pushButton_4">
-      <property name="text">
-       <string>PushButton</string>
-      </property>
-     </widget>
-    </item>
-   </layout>
+   <property name="font">
+    <font>
+     <family>Arial</family>
+    </font>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Plain</enum>
+   </property>
+   <property name="orientation">
+    <enum>Qt::Vertical</enum>
+   </property>
+   <property name="opaqueResize">
+    <bool>false</bool>
+   </property>
+   <widget class="QPushButton" name="pushButton_wav_to_array">
+    <property name="font">
+     <font>
+      <family>Arial</family>
+     </font>
+    </property>
+    <property name="text">
+     <string>wav_to_array</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_sine_wave_generate">
+    <property name="text">
+     <string>DAC正弦波数据生成</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_ConvertId">
+    <property name="styleSheet">
+     <string notr="true"/>
+    </property>
+    <property name="text">
+     <string> ID-&gt;Macro</string>
+    </property>
+    <property name="icon">
+     <iconset>
+      <normaloff>convert_id/convert.png</normaloff>convert_id/convert.png</iconset>
+    </property>
+    <property name="flat">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_usb_trace">
+    <property name="text">
+     <string>USB Trace Tool</string>
+    </property>
+   </widget>
   </widget>
  </widget>
  <resources/>

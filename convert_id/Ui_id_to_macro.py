@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'id_to_msg.ui'
+# Form implementation generated from reading ui file 'id_to_macro.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.10
 #
@@ -14,9 +14,13 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
-        MainWindow.resize(800, 600)
+        MainWindow.resize(950, 600)
+        font = QtGui.QFont()
+        font.setFamily("黑体")
+        font.setPointSize(10)
+        MainWindow.setFont(font)
         icon = QtGui.QIcon()
-        icon.addPixmap(QtGui.QPixmap("convert_ico.png"), QtGui.QIcon.Normal, QtGui.QIcon.Off)
+        icon.addPixmap(QtGui.QPixmap("convert.png"), QtGui.QIcon.Normal, QtGui.QIcon.Off)
         MainWindow.setWindowIcon(icon)
         self.centralwidget = QtWidgets.QWidget(MainWindow)
         self.centralwidget.setObjectName("centralwidget")
@@ -24,11 +28,19 @@ class Ui_MainWindow(object):
         self.verticalLayout_2.setObjectName("verticalLayout_2")
         self.groupBox = QtWidgets.QGroupBox(self.centralwidget)
         self.groupBox.setMaximumSize(QtCore.QSize(16777215, 50))
+        font = QtGui.QFont()
+        font.setFamily("华文楷体")
+        font.setPointSize(10)
+        self.groupBox.setFont(font)
         self.groupBox.setTitle("")
         self.groupBox.setObjectName("groupBox")
         self.verticalLayout = QtWidgets.QVBoxLayout(self.groupBox)
         self.verticalLayout.setObjectName("verticalLayout")
         self.label = QtWidgets.QLabel(self.groupBox)
+        font = QtGui.QFont()
+        font.setFamily("黑体")
+        font.setPointSize(10)
+        self.label.setFont(font)
         self.label.setObjectName("label")
         self.verticalLayout.addWidget(self.label)
         self.verticalLayout_2.addWidget(self.groupBox)
@@ -66,6 +78,10 @@ class Ui_MainWindow(object):
         self.verticalLayout_3.addWidget(self.pushButton_clear)
         self.horizontalLayout.addWidget(self.groupBox_4)
         self.plainTextEdit_dst = QtWidgets.QPlainTextEdit(self.groupBox_2)
+        font = QtGui.QFont()
+        font.setFamily("黑体")
+        font.setPointSize(10)
+        self.plainTextEdit_dst.setFont(font)
         self.plainTextEdit_dst.setReadOnly(True)
         self.plainTextEdit_dst.setObjectName("plainTextEdit_dst")
         self.horizontalLayout.addWidget(self.plainTextEdit_dst)
@@ -77,7 +93,7 @@ class Ui_MainWindow(object):
 
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
-        MainWindow.setWindowTitle(_translate("MainWindow", "id_to_macro"))
+        MainWindow.setWindowTitle(_translate("MainWindow", "id_convert_to_macro"))
         self.label.setText(_translate("MainWindow", "说明：本工具自动获取所在文件夹下所有.h文件中消息宏定义，提取{macro:id}键值对，将目标文件或文本中的id转换为对应的宏"))
         self.label_Status.setText(_translate("MainWindow", "TextLabel"))
         self.pushButton_Load.setText(_translate("MainWindow", "重新加载"))

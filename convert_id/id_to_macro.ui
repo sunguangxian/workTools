@@ -6,16 +6,22 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
+    <width>950</width>
     <height>600</height>
    </rect>
   </property>
+  <property name="font">
+   <font>
+    <family>黑体</family>
+    <pointsize>10</pointsize>
+   </font>
+  </property>
   <property name="windowTitle">
-   <string>id_to_macro</string>
+   <string>id_convert_to_macro</string>
   </property>
   <property name="windowIcon">
    <iconset>
-    <normaloff>../../../Downloads/格式转换工具.png</normaloff>../../../Downloads/格式转换工具.png</iconset>
+    <normaloff>convert.png</normaloff>convert.png</iconset>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout_2">
@@ -27,12 +33,24 @@
         <height>50</height>
        </size>
       </property>
+      <property name="font">
+       <font>
+        <family>华文楷体</family>
+        <pointsize>10</pointsize>
+       </font>
+      </property>
       <property name="title">
        <string/>
       </property>
       <layout class="QVBoxLayout" name="verticalLayout">
        <item>
         <widget class="QLabel" name="label">
+         <property name="font">
+          <font>
+           <family>黑体</family>
+           <pointsize>10</pointsize>
+          </font>
+         </property>
          <property name="text">
           <string>说明：本工具自动获取所在文件夹下所有.h文件中消息宏定义，提取{macro:id}键值对，将目标文件或文本中的id转换为对应的宏</string>
          </property>
@@ -110,6 +128,12 @@
        </item>
        <item>
         <widget class="QPlainTextEdit" name="plainTextEdit_dst">
+         <property name="font">
+          <font>
+           <family>黑体</family>
+           <pointsize>10</pointsize>
+          </font>
+         </property>
          <property name="readOnly">
           <bool>true</bool>
          </property>
