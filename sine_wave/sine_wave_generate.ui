@@ -13,6 +13,10 @@
   <property name="windowTitle">
    <string>sine_wave_generate</string>
   </property>
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>sine_wave.png</normaloff>sine_wave.png</iconset>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
     <item>

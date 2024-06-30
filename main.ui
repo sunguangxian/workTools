@@ -64,12 +64,26 @@
      </font>
     </property>
     <property name="text">
-     <string>wav_to_array</string>
+     <string>  wav文件转C语言数组</string>
+    </property>
+    <property name="icon">
+     <iconset>
+      <normaloff>wave_to_c/wav.png</normaloff>wave_to_c/wav.png</iconset>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>16</width>
+      <height>16</height>
+     </size>
     </property>
    </widget>
    <widget class="QPushButton" name="pushButton_sine_wave_generate">
     <property name="text">
      <string>DAC正弦波数据生成</string>
+    </property>
+    <property name="icon">
+     <iconset>
+      <normaloff>sine_wave/sine_wave.png</normaloff>sine_wave/sine_wave.png</iconset>
     </property>
    </widget>
    <widget class="QPushButton" name="pushButton_ConvertId">
@@ -89,7 +103,17 @@
    </widget>
    <widget class="QPushButton" name="pushButton_usb_trace">
     <property name="text">
-     <string>USB Trace Tool</string>
+     <string>USB Trace</string>
+    </property>
+    <property name="icon">
+     <iconset>
+      <normaloff>usb_trace_tool/usb-traces-log.png</normaloff>usb_trace_tool/usb-traces-log.png</iconset>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>21</width>
+      <height>16</height>
+     </size>
     </property>
    </widget>
   </widget>

@@ -2,10 +2,13 @@
 import os
 import sys
 
-from PyQt5 import QtWidgets
+from PyQt5 import QtWidgets, QtGui
 from PyQt5.QtWidgets import QFileDialog, QMessageBox
 
-from Ui_wav_to_c_array import Ui_MainWindow
+try:
+    from Ui_wav_to_c_array import Ui_MainWindow
+except:
+    from wave_to_c.Ui_wav_to_c_array import Ui_MainWindow
 
 select_yes_index = 0
 select_no_index = 1
@@ -18,6 +21,8 @@ class WavToArrayWindow(QtWidgets.QMainWindow, Ui_MainWindow):
     def __init__(self, parent=None):
         super(WavToArrayWindow, self).__init__(parent)
         self.setupUi(self)
+        self.load_icon()
+
         self.pushButton_src_file.clicked.connect(self.select_src_file)
         self.pushButton_src_dir.clicked.connect(self.select_src_dir)
         self.pushButton_dst_dir.clicked.connect(self.select_dst_dir)
@@ -46,6 +51,20 @@ class WavToArrayWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 
         # self.lineEdit_src_file.setText('C:/Users/sungu/Desktop/wav/1.wav')
         # self.lineEdit_dst_dir.setText('C:/Users/sungu/Desktop/wav')
+
+    def load_icon(self):
+        folder_name = 'wave_to_c'
+        current_directory = os.getcwd()  # 获取当前工作目录
+
+        icon = QtGui.QIcon()
+        # 检查当前文件夹是否存在指定名称的文件夹
+        if os.path.exists(os.path.join(current_directory, folder_name)) and os.path.isdir(
+                os.path.join(current_directory, folder_name)):
+            icon.addPixmap(QtGui.QPixmap(f"{folder_name}/wav.png"), QtGui.QIcon.Normal, QtGui.QIcon.Off)
+        else:
+            icon.addPixmap(QtGui.QPixmap("wav.png"), QtGui.QIcon.Normal, QtGui.QIcon.Off)
+
+        self.setWindowIcon(icon)
 
     def change_get_src_method(self):
         if self.radioButton_src_file.isChecked():

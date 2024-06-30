@@ -4,9 +4,9 @@ import pefile
 
 from PyQt5.QtWidgets import QApplication, QMainWindow
 from Ui_main import Ui_Form
-from sine_wave_generate import SineWaveGenerateWindow
+from sine_wave.sine_wave_generate import SineWaveGenerateWindow
 from usb_trace_tool.usb_trace_tool import UsbTraceWindow
-from wav_to_array import WavToArrayWindow
+from wave_to_c.wav_to_array import WavToArrayWindow
 from convert_id.main import IdToMacroWindow
 
 

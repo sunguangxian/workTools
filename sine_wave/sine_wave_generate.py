@@ -1,21 +1,40 @@
+import os
 import sys
 import numpy as np
-from PyQt5 import QtWidgets
-from PyQt5.QtGui import QIntValidator, QValidator
+from PyQt5 import QtWidgets, QtGui
 from PyQt5.QtWidgets import QApplication
 from matplotlib import pyplot as plt
-from Ui_sine_wave_generate import Ui_MainWindow  # 假设您的 UI 文件是这样命名的
+
+try:
+    from Ui_sine_wave_generate import Ui_MainWindow  # 假设您的 UI 文件是这样命名的
+except:
+    from sine_wave.Ui_sine_wave_generate import Ui_MainWindow
+
 
 class SineWaveGenerateWindow(QtWidgets.QMainWindow, Ui_MainWindow):
     def __init__(self):
         super().__init__()
         self.sin_wave_int = None
         self.setupUi(self)
-
+        self.load_icon()
 
         self.pushButton_show.setDisabled(True)
         self.pushButton_generate.clicked.connect(self.generate_sine_wave)
         self.pushButton_show.clicked.connect(self.show_plot)
+
+    def load_icon(self):
+        folder_name = 'sine_wave'
+        current_directory = os.getcwd()  # 获取当前工作目录
+
+        icon = QtGui.QIcon()
+        # 检查当前文件夹是否存在指定名称的文件夹
+        if os.path.exists(os.path.join(current_directory, folder_name)) and os.path.isdir(
+                os.path.join(current_directory, folder_name)):
+            icon.addPixmap(QtGui.QPixmap(f"{folder_name}/sine_wave.png"), QtGui.QIcon.Normal, QtGui.QIcon.Off)
+        else:
+            icon.addPixmap(QtGui.QPixmap("sine_wave.png"), QtGui.QIcon.Normal, QtGui.QIcon.Off)
+
+        self.setWindowIcon(icon)
 
     def generate_sine_wave(self):
         self.textBrowser.clear()
@@ -53,6 +72,7 @@ class SineWaveGenerateWindow(QtWidgets.QMainWindow, Ui_MainWindow):
         #                ha='center', fontsize=8, rotation=45)  # 旋转文本
 
         plt.show()
+
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)

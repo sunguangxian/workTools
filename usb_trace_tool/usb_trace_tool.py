@@ -1,5 +1,6 @@
+import os
 import sys
-from PyQt5 import QtWidgets
+from PyQt5 import QtWidgets, QtGui
 from PyQt5.QtCore import QTimer
 from psutil import disk_partitions
 from PyQt5.QtGui import QTextCursor
@@ -16,6 +17,7 @@ class UsbTraceWindow(QtWidgets.QMainWindow, Ui_MainWindow):
     def __init__(self):
         super().__init__()
         self.setupUi(self)
+        self.load_icon()
 
         self.start_usb_thread = None
         self.start_usb_identifier = None
@@ -29,6 +31,20 @@ class UsbTraceWindow(QtWidgets.QMainWindow, Ui_MainWindow):
         self.refresh_timer = QTimer()
         self.refresh_timer.timeout.connect(self.check_ports_change)
         self.refresh_timer.start(1000)
+
+    def load_icon(self):
+        folder_name = 'usb_trace_tool'
+        current_directory = os.getcwd()  # 获取当前工作目录
+
+        icon = QtGui.QIcon()
+        # 检查当前文件夹是否存在指定名称的文件夹
+        if os.path.exists(os.path.join(current_directory, folder_name)) and os.path.isdir(
+                os.path.join(current_directory, folder_name)):
+            icon.addPixmap(QtGui.QPixmap(f"{folder_name}/usb-traces-log.png"), QtGui.QIcon.Normal, QtGui.QIcon.Off)
+        else:
+            icon.addPixmap(QtGui.QPixmap("usb-traces-log.png"), QtGui.QIcon.Normal, QtGui.QIcon.Off)
+
+        self.setWindowIcon(icon)
 
     def clear_log_win(self):
         self.plainTextEdit.clear()
