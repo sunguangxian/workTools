@@ -6,20 +6,20 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>285</width>
-    <height>300</height>
+    <width>320</width>
+    <height>320</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>285</width>
-    <height>0</height>
+    <width>320</width>
+    <height>320</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
-    <width>285</width>
-    <height>16777215</height>
+    <width>320</width>
+    <height>320</height>
    </size>
   </property>
   <property name="font">
@@ -39,8 +39,8 @@
     <rect>
      <x>30</x>
      <y>50</y>
-     <width>221</width>
-     <height>191</height>
+     <width>251</width>
+     <height>221</height>
     </rect>
    </property>
    <property name="font">
