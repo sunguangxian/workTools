@@ -1,6 +1,7 @@
 import datetime
 import os
 import sys
+import re
 
 from PyQt5 import QtWidgets, QtGui
 from PyQt5.QtWidgets import QMainWindow
@@ -58,12 +59,21 @@ class IdToMacroWindow(Ui_MainWindow, QMainWindow):
                     if line.startswith('#define'):
                         # 去掉 #define 并移除两端的空格
                         line = line.replace('#define', '').strip()
-                        # 分割行，获取标识符和值，并去掉空值
-                        parts = [part.strip() for part in line.split(' ') if part.strip()]
+                        # 使用正则表达式分割行，获取标识符和值，并去掉空值
+                        parts = [part.strip() for part in re.split(r'\s+', line) if part.strip()]
                         if len(parts) == 2:
+                            id_str = parts[1]
+                            try:
+                                if id_str.startswith('0x'):
+                                    id = int(id_str, 16)
+                                else:
+                                    id = int(id_str)
+                            except ValueError:
+                                continue
+
                             pair = {
                                 'macro': parts[0],
-                                'id': parts[1]
+                                'id': id
                             }
                             self.define_statements.append(pair)
         except Exception as e:
@@ -83,7 +93,9 @@ class IdToMacroWindow(Ui_MainWindow, QMainWindow):
 
             # 打印所有文件
             for file in h_files:
-                self.process_define_statements(file)
+                self.process_define_statements(os.path.join(self.current_directory, file))
+
+            self.define_statements = sorted(self.define_statements, key=lambda define: define['id'], reverse=True)
 
             # 获取当前时间
             current_time = datetime.datetime.now().strftime('%Y:%m:%d:%H:%M:%S')
@@ -102,19 +114,49 @@ class IdToMacroWindow(Ui_MainWindow, QMainWindow):
 
     def transfer_text(self):
         """
-        根据 define_statements 替换源文本中的宏定义
+        根据 define_statements 替换源文本中的宏定义，但不替换方括号内的文本
+        以及不进行部分匹配的替换。
         """
         try:
             src_text = self.plainTextEdit_src.toPlainText().split('\n')
-            dst_text = ''
+            dst_text = []
 
             for text in src_text:
-                for define in self.define_statements:
-                    if define['id'] in text:
-                        text = text.replace(define['id'], define['macro'])
-                dst_text += text + '\n'
+                # 找到所有方括号内的内容
+                skip_ranges = [(m.start(), m.end()) for m in re.finditer(r'\[.*?\]', text)]
+                new_text = text
 
-            self.plainTextEdit_dst.setPlainText(dst_text)
+                for define in self.define_statements:
+                    id_str = str(define['id'])
+                    macro = define['macro']
+                    
+                    # 创建一个新的文本片段列表
+                    parts = []
+                    last_end = 0
+
+                    # 遍历每个需要跳过的范围
+                    for start, end in skip_ranges:
+                        parts.append(new_text[last_end:start])  # 添加需要处理的部分
+                        parts.append(new_text[start:end])      # 添加需要跳过的部分
+                        last_end = end
+
+                    parts.append(new_text[last_end:])  # 添加最后一部分
+
+                    # 使用正则表达式进行精确匹配
+                    new_parts = []
+                    for part in parts:
+                        if part.startswith('[') and part.endswith(']'):
+                            new_parts.append(part)  # 跳过方括号内的部分
+                        else:
+                            # 使用\b边界匹配确保是完整的单词
+                            new_part = re.sub(rf'\b{id_str}\b', macro, part)
+                            new_parts.append(new_part)
+                    
+                    new_text = ''.join(new_parts)  # 合并所有部分
+
+                dst_text.append(new_text)
+
+            self.plainTextEdit_dst.setPlainText('\n'.join(dst_text))
         except Exception as e:
             self.plainTextEdit_dst.setPlainText(f'Error during text transfer: {e}')
 
